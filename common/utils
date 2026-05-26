@@ -1,0 +1,46 @@
+import datetime
+import os
+import random
+
+DATA_DIR="data"
+ACC_FILE="data/accounts.txt"
+TXN_FILE="data/transaction.txt"
+
+if not os.path.exists(DATA_DIR):
+    os.makedirs(DATA_DIR)
+
+def timestamp():
+    return datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+def log_transaction(acc_no,msg):
+    with open(TXN_FILE,"a")as f:
+        f.write(f"{timestamp()}|{acc_no} |{msg}\n")
+
+def generate_account_number():
+    return "14"+str(random.randint(10**7,10**8-1))
+
+def load_accounts():
+    acc={}
+    if os.path.exits(ACC_FILE):
+        with open(ACC_FILE) as f:
+            for line in f:
+                a,n,p,g,m,b=line.strip().split(",")
+                acc[a]={"Name":n,"pin":p,
+                        "Gender ":g, "mob.Num":m,
+                        "Balance":float(b)}
+                return acc
+def save_accounts(acc):
+    with open(ACC_FILE,"w")as f:
+        for k,v in acc.items():
+            f.write(f"{k},{v['Name']},{v['pin']},{v['Gender']},{v['mob.Num']},{v['Balance']}\n")
+                      
+
+
+
+
+
+
+
+
+
+
