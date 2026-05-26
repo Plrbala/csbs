@@ -1,0 +1,16 @@
+from common.utils import generate_account_number,log_transaction,ACC_FILE
+def create_account():
+    name=input("Name")
+    acc_no=generate_account_number()
+    pin=input("SET PIN")
+    gender=input("M/F/O")
+    mobile=input("10 digit no")
+    amt=float(input("Initial Deposit"))
+
+    with open(ACC_FILE,"a")as f:
+        f.write(f"{name},{pin},{gender},{mobile},{amt}")
+
+    log_transaction(acc_no,f"Account Created |Deposit rs{amt}")
+
+    print(" Account created successfully")
+    print("Account Number:",acc_no)
